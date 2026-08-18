@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diálogo y Desarrollo · Análisis político y ambiental</title>
+  <meta name="description" content="Artículos, investigaciones y conversaciones sobre política y medio ambiente en el Perú. Portal institucional de Diálogo y Desarrollo.">
+  <meta property="og:title" content="Diálogo y Desarrollo · Análisis político y ambiental">
+  <meta property="og:description" content="Artículos, investigaciones y conversaciones sobre política y medio ambiente en el Perú.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1582510003544-4d00b7f7421c?w=1200&h=630&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:'Inter',system-ui,sans-serif;background:#faf9f6;color:#1a1a1a}
+    h1,h2,h3,h4,.font-serif{font-family:'Playfair Display',serif}
+    .bg-bosque{background-color:#1a472a}
+    .bg-azul-marino{background-color:#0f3460}
+    .bg-hueso{background-color:#faf9f6}
+    .bg-terracota{background-color:#c75b39}
+    .text-bosque{color:#1a472a}
+    .text-azul-marino{color:#0f3460}
+    .text-terracota{color:#c75b39}
+    .border-terracota{border-color:#c75b39}
+    .hover\:bg-terracota:hover{background-color:#c75b39}
+    .hover\:text-terracota:hover{color:#c75b39}
+    .badge{font-size:.65rem;font-weight:700;letter-spacing:.05em;padding:.2rem .65rem;border-radius:999px;display:inline-block;text-transform:uppercase;color:#fff}
+    .badge-mineria{background:#78350f}
+    .badge-amazonia{background:#14532d}
+    .badge-politica{background:#1e3a5f}
+    .badge-territorio{background:#5b21b6}
+    .badge-energia{background:#0e7490}
+    .badge-ambiente{background:#166534}
+    .card-hover{transition:transform .18s ease,box-shadow .2s ease}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 32px -10px rgba(15,52,96,.15)}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c75b39;outline-offset:3px;border-radius:2px}
+    .menu-icon{width:28px;height:24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+    .menu-icon span{display:block;height:3px;background:#1a472a;border-radius:2px;transition:all .3s ease;transform-origin:center}
+    .menu-icon.active span:nth-child(1){transform:translateY(10px) rotate(45deg);background:#c75b39}
+    .menu-icon.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .menu-icon.active span:nth-child(3){transform:translateY(-11px) rotate(-45deg);background:#c75b39}
+    .mobile-nav{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);background:#faf9f6}
+    .mobile-nav.open{max-height:500px}
+    .footer-input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff}
+    .footer-input::placeholder{color:rgba(255,255,255,.55)}
+    .masonry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+    @media(min-width:640px){.masonry-grid{grid-template-columns:repeat(3,1fr);gap:1rem}}
+    .masonry-item{position:relative;overflow:hidden;border-radius:.75rem;background:#e5e7eb;aspect-ratio:1/1.1}
+    .masonry-item img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;display:block}
+    .masonry-item .overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,52,96,.78) 0%,transparent 65%);opacity:0;transition:opacity .25s ease;display:flex;align-items:flex-end;padding:.85rem;color:#fff;font-size:.82rem;font-weight:500}
+    .masonry-item:hover .overlay{opacity:1}
+    .masonry-item:hover img{transform:scale(1.05)}
+    @media(hover:none){.masonry-item .overlay{opacity:1}}
+    .podcast-card{transition:box-shadow .2s ease}
+    .podcast-card:hover{box-shadow:0 8px 24px -6px rgba(199,91,57,.18)}
+    .progress-bar{width:100%;height:4px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:.75rem}
+    .progress-fill{height:100%;background:#c75b39;border-radius:999px;width:0%;transition:width .5s ease}
+    .btn-escuchar.playing{background:#1a472a}
+    .card-img{overflow:hidden;height:185px;background:#d1d5db}
+    .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .card-hover:hover .card-img img{transform:scale(1.04)}
+    .article-link{display:block;color:inherit;text-decoration:none}
+    .sobre-stat{border-left:3px solid #c75b39;padding-left:1.1rem}
+    .skip-link{position:absolute;top:-100%;left:1rem;background:#c75b39;color:#fff;padding:.5rem 1rem;border-radius:0 0 .5rem .5rem;font-weight:700;z-index:200;transition:top .2s}
+    .skip-link:focus{top:0}
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 w-full z-50 bg-hueso/95 backdrop-blur-sm shadow-sm border-b border-gray-200/60" role="banner">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <a href="#" aria-label="Diálogo y Desarrollo - Inicio" class="flex-shrink-0">
+        <span class="text-xl md:text-2xl font-serif font-bold text-bosque tracking-tight">Diálogo y Desarrollo</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-gray-700" aria-label="Navegación principal">
+        <a href="#" class="hover:text-terracota transition-colors">Inicio</a>
+        <a href="#actualidad" class="hover:text-terracota transition-colors">Actualidad</a>
+        <a href="#podcast" class="hover:text-terracota transition-colors">Podcasts</a>
+        <a href="#reportajes" class="hover:text-terracota transition-colors">Reportajes</a>
+        <a href="#sobre-nosotros" class="hover:text-terracota transition-colors">Sobre Nosotros</a>
+        <a href="#contacto" class="hover:text-terracota transition-colors">Contacto</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center border border-gray-300 rounded-full px-3 py-1.5 bg-white/70 focus-within:ring-2 focus-within:ring-terracota">
+          <svg class="w-4 h-4 text-gray-400 mr-1.5 flex-shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+          <input type="search" placeholder="Buscar..." aria-label="Buscar en el sitio" class="bg-transparent border-0 focus:ring-0 text-sm w-28 lg:w-36 outline-none">
+        </div>
+        <button id="menuToggle" type="button" class="md:hidden p-2 rounded-md" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+          <div class="menu-icon" id="menuIcon" aria-hidden="true"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-nav md:hidden" role="navigation" aria-label="Menú móvil">
+      <div class="flex flex-col px-2 py-4 space-y-1 text-base font-medium border-t border-gray-200/60">
+        <a href="#" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Inicio</a>
+        <a href="#actualidad" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Actualidad</a>
+        <a href="#podcast" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Podcasts</a>
+        <a href="#reportajes" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Reportajes</a>
+        <a href="#sobre-nosotros" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Sobre Nosotros</a>
+        <a href="#contacto" class="hover:text-terracota hover:bg-gray-50 rounded-lg px-3 py-2 transition-colors">Contacto</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="pt-20 md:pt-24">
+
+  <!-- HERO -->
+  <section class="relative bg-azul-marino text-white overflow-hidden min-h-[60vh] flex items-center" aria-labelledby="hero-title">
+    <div class="absolute inset-0 z-0" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85&auto=format&fit=crop" alt="" class="w-full h-full object-cover opacity-35" fetchpriority="high">
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 py-20 sm:py-28 md:py-36">
+      <p class="text-terracota font-semibold uppercase tracking-widest text-sm mb-3">Portal institucional · Perú</p>
+      <h1 id="hero-title" class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-3xl">Análisis para el<br>desarrollo sostenible</h1>
+      <p class="mt-5 text-base sm:text-lg md:text-xl max-w-2xl text-white/85 leading-relaxed">Artículos, investigaciones y conversaciones sobre política y medio ambiente en el Perú.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#actualidad" class="inline-flex items-center gap-2 bg-terracota hover:bg-[#b04d2e] text-white font-semibold px-7 py-3.5 rounded-full transition-colors shadow-lg text-base">
+          Explorar contenido
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#sobre-nosotros" class="inline-flex items-center border-2 border-white/60 hover:border-white text-white font-medium px-6 py-3.5 rounded-full transition-colors text-base">Quiénes somos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÚLTIMAS PUBLICACIONES -->
+  <section id="actualidad" class="max-w-7xl mx-auto px-4 py-16 sm:py-20" aria-labelledby="pub-title">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <h2 id="pub-title" class="font-serif text-3xl sm:text-4xl font-bold text-bosque border-b-2 border-terracota pb-2 inline-block">Últimas publicaciones</h2>
+      <a href="#" class="text-sm font-medium text-terracota hover:underline">Ver todas →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Litio y agua: el dilema andino">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&q=80&auto=format&fit=crop" alt="Laguna altoandina de la puna peruana" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-mineria">Minería</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Litio y agua: el dilema andino</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">El auge del litio pone en jaque los frágiles ecosistemas de la puna peruana y los derechos hídricos de miles de familias.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Ana Lucía Chamorro</span><span>12 may 2026 · 6 min</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Deforestación en Madre de Dios">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80&auto=format&fit=crop" alt="Zona deforestada en la Amazonía peruana" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-amazonia">Amazonía</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Deforestación: ¿freno o ilusión?</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">Las cifras oficiales contrastan con la realidad satelital en Madre de Dios. Un análisis de los datos del MINAM 2020-2025.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Carlos Ríos</span><span>8 may 2026 · 8 min</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Reforma política: el péndulo eterno">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&q=80&auto=format&fit=crop" alt="Congreso de la República del Perú en Lima" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-politica">Política</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Reforma política: el péndulo eterno</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">Las propuestas de reforma constitucional vuelven al debate en un Congreso fragmentado y con baja aprobación ciudadana.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Mariana Villanueva</span><span>3 may 2026 · 5 min</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Comunidades frente a la expansión agroindustrial">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80&auto=format&fit=crop" alt="Agricultores de una comunidad campesina en los Andes" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-territorio">Territorio</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Comunidades frente a la expansión</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">El avance de la agroindustria amenaza los territorios comunales en la costa norte. El caso de Ica y la guerra por el agua subterránea.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Luis Herrera</span><span>27 abr 2026 · 7 min</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Solar y eólico: el nuevo mapa energético">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&q=80&auto=format&fit=crop" alt="Campo de paneles solares en el desierto de Ica" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-energia">Energía</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Solar y eólico: el nuevo mapa</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">Los proyectos renovables se multiplican en Arequipa y Tacna, pero la inversión aún es insuficiente para la transición energética.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Sofía Mendoza</span><span>20 abr 2026 · 4 min</span></div>
+          </div>
+        </a>
+      </article>
+
+      <article class="bg-white rounded-xl shadow-sm overflow-hidden card-hover border border-gray-100">
+        <a href="#" class="article-link" aria-label="Leer: Residuos y economía circular">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&q=80&auto=format&fit=crop" alt="Centro de reciclaje y clasificación de residuos en Lima" loading="lazy"></div>
+          <div class="p-4 sm:p-5">
+            <span class="badge badge-ambiente">Ambiente</span>
+            <h3 class="font-serif text-lg font-semibold mt-2 leading-snug">Residuos y economía circular</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">Lima, Arequipa y Trujillo buscan alternativas al relleno sanitario. Los recicladores de base, actores clave en la transición.</p>
+            <div class="flex justify-between mt-4 text-xs text-gray-500"><span>Diego Flores</span><span>15 abr 2026 · 5 min</span></div>
+          </div>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section id="podcast" class="bg-hueso border-t border-gray-200/60 py-16 sm:py-20" aria-labelledby="podcast-title">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-terracota text-sm font-semibold uppercase tracking-wider mb-1">Audio</p>
+          <h2 id="podcast-title" class="font-serif text-3xl sm:text-4xl font-bold text-bosque border-b-2 border-terracota pb-2 inline-block">Podcasts</h2>
+        </div>
+        <a href="#" class="text-sm font-medium text-terracota hover:underline">Ver todos →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="podcast-card bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-11 h-11 bg-bosque rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm-1 13V8l6 4-6 4z"/></svg>
+            </div>
+            <div><span class="text-xs font-bold text-terracota uppercase tracking-wide">Ep. 14</span><h3 class="font-serif text-lg font-semibold leading-snug">El futuro del agua</h3></div>
+          </div>
+          <p class="text-sm text-gray-600">Conversación con expertos del ANA sobre gestión hídrica en los Andes en tiempos de sequía y retroceso glaciar.</p>
+          <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso"><div class="progress-fill" id="p1"></div></div>
+          <div class="flex justify-between items-center mt-3">
+            <span class="text-xs text-gray-500">⏱ 32 min</span>
+            <button class="btn-escuchar bg-terracota text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#b04d2e] transition-colors" data-ep="El futuro del agua" data-pid="p1" aria-label="Escuchar: El futuro del agua">Escuchar</button>
+          </div>
+        </div>
+
+        <div class="podcast-card bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-11 h-11 bg-bosque rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm-1 13V8l6 4-6 4z"/></svg>
+            </div>
+            <div><span class="text-xs font-bold text-terracota uppercase tracking-wide">Ep. 13</span><h3 class="font-serif text-lg font-semibold leading-snug">Minería y comunidades</h3></div>
+          </div>
+          <p class="text-sm text-gray-600">Análisis de los conflictos socioambientales en Cajamarca y Apurímac: el caso Las Bambas y la mesa de diálogo.</p>
+          <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso"><div class="progress-fill" id="p2"></div></div>
+          <div class="flex justify-between items-center mt-3">
+            <span class="text-xs text-gray-500">⏱ 28 min</span>
+            <button class="btn-escuchar bg-terracota text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#b04d2e] transition-colors" data-ep="Minería y comunidades" data-pid="p2" aria-label="Escuchar: Minería y comunidades">Escuchar</button>
+          </div>
+        </div>
+
+        <div class="podcast-card bg-white rounded-xl shadow-sm p-5 border border-gray-100">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-11 h-11 bg-bosque rounded-lg flex items-center justify-center flex-shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm-1 13V8l6 4-6 4z"/></svg>
+            </div>
+            <div><span class="text-xs font-bold text-terracota uppercase tracking-wide">Ep. 12</span><h3 class="font-serif text-lg font-semibold leading-snug">Bicentenario: ¿qué sigue?</h3></div>
+          </div>
+          <p class="text-sm text-gray-600">Reflexiones con historiadores y politólogos sobre el Perú republicano, la crisis de representación y sus desafíos al 2026.</p>
+          <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso"><div class="progress-fill" id="p3"></div></div>
+          <div class="flex justify-between items-center mt-3">
+            <span class="text-xs text-gray-500">⏱ 41 min</span>
+            <button class="btn-escuchar bg-terracota text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#b04d2e] transition-colors" data-ep="Bicentenario: ¿qué sigue?" data-pid="p3" aria-label="Escuchar: Bicentenario">Escuchar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTAJES MULTIMEDIA -->
+  <section id="reportajes" class="max-w-7xl mx-auto px-4 py-16 sm:py-20" aria-labelledby="rep-title">
+    <div class="mb-10">
+      <p class="text-terracota text-sm font-semibold uppercase tracking-wider mb-1">Multimedia</p>
+      <h2 id="rep-title" class="font-serif text-3xl sm:text-4xl font-bold text-bosque border-b-2 border-terracota pb-2 inline-block">Reportajes multimedia</h2>
+    </div>
+    <div class="masonry-grid">
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80&auto=format&fit=crop" alt="Vista aérea del río Amazonas en Loreto" loading="lazy"><div class="overlay" aria-hidden="true"><span>Amazonía profunda — Loreto</span></div></div>
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80&auto=format&fit=crop" alt="Cadena montañosa de los Andes con glaciares" loading="lazy"><div class="overlay" aria-hidden="true"><span>Andes: patrimonio en retroceso</span></div></div>
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80&auto=format&fit=crop" alt="Tala de árboles en zona amazónica" loading="lazy"><div class="overlay" aria-hidden="true"><span>Tala ilegal en el VRAEM</span></div></div>
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=500&q=80&auto=format&fit=crop" alt="Mujeres de comunidad quechua en Cusco" loading="lazy"><div class="overlay" aria-hidden="true"><span>Comunidades quechuas — Cusco</span></div></div>
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=500&q=80&auto=format&fit=crop" alt="Aerogeneradores en la costa sur del Perú" loading="lazy"><div class="overlay" aria-hidden="true"><span>Energía eólica — Ica</span></div></div>
+      <div class="masonry-item"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=500&q=80&auto=format&fit=crop" alt="Trabajadores del programa de reciclaje de Lima" loading="lazy"><div class="overlay" aria-hidden="true"><span>Recicladores de Lima Norte</span></div></div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros" class="bg-bosque text-white py-16 sm:py-20" aria-labelledby="sobre-title">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-terracota font-semibold uppercase tracking-wider text-sm mb-3">Quiénes somos</p>
+          <h2 id="sobre-title" class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-5">Investigación independiente para el Perú que queremos</h2>
+          <p class="text-white/80 text-base leading-relaxed mb-4">Diálogo y Desarrollo es una organización peruana sin fines de lucro dedicada al análisis riguroso de las políticas públicas y los desafíos ambientales del país. Desde 2018 producimos investigación, periodismo de datos y espacios de diálogo para contribuir al debate democrático.</p>
+          <p class="text-white/80 text-base leading-relaxed">Nuestro equipo está conformado por investigadores, periodistas y especialistas en medio ambiente, minería, gobernanza y economía peruana.</p>
+          <a href="#contacto" class="mt-7 inline-flex items-center gap-2 border-2 border-white/50 hover:border-terracota hover:text-terracota text-white font-medium px-6 py-3 rounded-full transition-colors text-sm">Contáctanos</a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="sobre-stat bg-white/10 rounded-xl p-5"><p class="text-3xl font-serif font-bold text-terracota">+200</p><p class="text-sm text-white/70 mt-1">Artículos publicados</p></div>
+          <div class="sobre-stat bg-white/10 rounded-xl p-5"><p class="text-3xl font-serif font-bold text-terracota">47</p><p class="text-sm text-white/70 mt-1">Episodios de podcast</p></div>
+          <div class="sobre-stat bg-white/10 rounded-xl p-5"><p class="text-3xl font-serif font-bold text-terracota">8</p><p class="text-sm text-white/70 mt-1">Años de trayectoria</p></div>
+          <div class="sobre-stat bg-white/10 rounded-xl p-5"><p class="text-3xl font-serif font-bold text-terracota">12</p><p class="text-sm text-white/70 mt-1">Investigadores activos</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="max-w-7xl mx-auto px-4 py-16 sm:py-20" aria-labelledby="contacto-title">
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="text-terracota font-semibold uppercase tracking-wider text-sm mb-2">Escríbenos</p>
+      <h2 id="contacto-title" class="font-serif text-3xl sm:text-4xl font-bold text-bosque mb-4">Contacto</h2>
+      <p class="text-gray-600 mb-8">¿Tienes una investigación, propuesta de colaboración o quieres publicar un artículo de opinión?</p>
+      <form class="space-y-4 text-left" onsubmit="handleForm(event)" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" autocomplete="name" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracota">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+            <input type="email" id="email" name="email" required placeholder="tu@correo.com" autocomplete="email" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracota">
+          </div>
+        </div>
+        <div>
+          <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required placeholder="¿En qué podemos ayudarte?" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracota resize-none"></textarea>
+        </div>
+        <div id="form-msg" role="alert" aria-live="polite" class="hidden text-sm rounded-lg px-4 py-3"></div>
+        <button type="submit" class="w-full bg-terracota hover:bg-[#b04d2e] text-white font-semibold py-3 rounded-lg transition-colors text-base">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-azul-marino text-white/90 border-t border-white/10" role="contentinfo">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <span class="text-xl font-serif font-bold block">Diálogo y Desarrollo</span>
+      <p class="text-sm mt-3 text-white/65 leading-relaxed">Análisis riguroso e independiente para un Perú sostenible. Investigación y diálogo para la acción.</p>
+      <p class="text-xs mt-3 text-white/40">Lima, Perú · Desde 2018</p>
+    </div>
+    <div>
+      <h4 class="font-semibold text-white text-xs uppercase tracking-widest">Links rápidos</h4>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Inicio</a></li>
+        <li><a href="#actualidad" class="hover:text-terracota transition-colors text-white/75">Actualidad</a></li>
+        <li><a href="#podcast" class="hover:text-terracota transition-colors text-white/75">Podcasts</a></li>
+        <li><a href="#reportajes" class="hover:text-terracota transition-colors text-white/75">Reportajes</a></li>
+        <li><a href="#sobre-nosotros" class="hover:text-terracota transition-colors text-white/75">Sobre Nosotros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold text-white text-xs uppercase tracking-widest">Temas</h4>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Política</a></li>
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Medio Ambiente</a></li>
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Minería</a></li>
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Amazonía</a></li>
+        <li><a href="#" class="hover:text-terracota transition-colors text-white/75">Energía</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold text-white text-xs uppercase tracking-widest">Síguenos</h4>
+      <div class="flex gap-3 mt-4">
+        <a href="#" aria-label="X (Twitter)" class="w-9 h-9 bg-white/10 hover:bg-terracota rounded-lg flex items-center justify-center transition-colors" rel="noopener noreferrer">
+          <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.733-8.835L1.753 2.25H8.08l4.253 5.623L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube" class="w-9 h-9 bg-white/10 hover:bg-terracota rounded-lg flex items-center justify-center transition-colors" rel="noopener noreferrer">
+          <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="w-9 h-9 bg-white/10 hover:bg-terracota rounded-lg flex items-center justify-center transition-colors" rel="noopener noreferrer">
+          <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="w-9 h-9 bg-white/10 hover:bg-terracota rounded-lg flex items-center justify-center transition-colors" rel="noopener noreferrer">
+          <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+      <div class="mt-5">
+        <label for="newsletter" class="text-sm font-medium block mb-2">Recibe nuestro boletín</label>
+        <div class="flex">
+          <input id="newsletter" type="email" placeholder="tu@correo.com" autocomplete="email" class="footer-input px-3 py-2 rounded-l-lg w-full text-sm focus:outline-none focus:ring-2 focus:ring-terracota">
+          <button type="button" class="bg-terracota hover:bg-[#b04d2e] px-4 py-2 rounded-r-lg text-sm font-semibold transition-colors whitespace-nowrap" onclick="handleNewsletter(this)">Suscríbete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 text-center text-xs text-white/50 py-5">© 2026 Diálogo y Desarrollo · Lima, Perú · Todos los derechos reservados.</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // Menú hamburguesa
+  var btn = document.getElementById('menuToggle');
+  var nav = document.getElementById('mobileNav');
+  var ico = document.getElementById('menuIcon');
+  var open = false;
+
+  btn.addEventListener('click', function(){
+    open = !open;
+    nav.classList.toggle('open', open);
+    ico.classList.toggle('active', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(!open) return;
+      open = false;
+      nav.classList.remove('open');
+      ico.classList.remove('active');
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Abrir menú');
+    });
+  });
+
+  // Podcast: barra de progreso animada con play/pause
+  var active = null;
+
+  document.querySelectorAll('.btn-escuchar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var ep  = this.getAttribute('data-ep');
+      var pid = this.getAttribute('data-pid');
+      var bar = document.getElementById(pid);
+      var playing = this.classList.contains('playing');
+
+      // Detener el que estaba activo
+      if(active && active !== this){
+        active.classList.remove('playing');
+        active.textContent = 'Escuchar';
+        var prevBar = document.getElementById(active.getAttribute('data-pid'));
+        if(prevBar){ prevBar.style.width='0%'; prevBar.parentElement.setAttribute('aria-valuenow',0); }
+        clearInterval(active._t);
+      }
+
+      if(playing){
+        this.classList.remove('playing');
+        this.textContent = 'Escuchar';
+        if(bar){ bar.style.width='0%'; bar.parentElement.setAttribute('aria-valuenow',0); }
+        clearInterval(this._t);
+        active = null;
+        console.log('[Podcast] Pausado:', ep);
+      } else {
+        this.classList.add('playing');
+        this.textContent = 'Pausar';
+        active = this;
+        var pct = 0;
+        var self = this;
+        self._t = setInterval(function(){
+          pct = Math.min(pct + 1, 100);
+          if(bar){ bar.style.width = pct + '%'; bar.parentElement.setAttribute('aria-valuenow', pct); }
+          if(pct >= 100){
+            clearInterval(self._t);
+            self.classList.remove('playing');
+            self.textContent = 'Escuchar';
+            if(bar){ bar.style.width='0%'; bar.parentElement.setAttribute('aria-valuenow',0); }
+            active = null;
+          }
+        }, 280);
+        console.log('[Podcast] Reproduciendo:', ep);
+      }
+    });
+  });
+
+  // Formulario de contacto
+  window.handleForm = function(e){
+    e.preventDefault();
+    var msg = document.getElementById('form-msg');
+    msg.className = 'text-sm rounded-lg px-4 py-3 bg-green-50 border border-green-200 text-green-800';
+    msg.textContent = '✓ Mensaje enviado. Te contactaremos pronto. (Simulación)';
+    msg.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(function(){ msg.classList.add('hidden'); }, 4000);
+  };
+
+  // Newsletter
+  window.handleNewsletter = function(btn){
+    var inp = document.getElementById('newsletter');
+    var email = inp.value.trim();
+    if(!email || !email.includes('@')){
+      inp.style.outline = '2px solid #c75b39';
+      inp.focus();
+      setTimeout(function(){ inp.style.outline = ''; }, 2000);
+      return;
+    }
+    btn.textContent = '✓ Listo';
+    btn.disabled = true;
+    inp.value = '';
+    console.log('[Newsletter] Suscripción:', email);
+    setTimeout(function(){ btn.textContent = 'Suscríbete'; btn.disabled = false; }, 3000);
+  };
+
+  // Búsqueda simulada
+  document.querySelectorAll('input[type="search"]').forEach(function(inp){
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && this.value.trim()){
+        console.log('[Búsqueda]', this.value.trim());
+        var v = this.value;
+        this.value = '';
+        this.placeholder = 'Sin resultados aún…';
+        var self = this;
+        setTimeout(function(){ self.placeholder = 'Buscar...'; }, 2000);
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
